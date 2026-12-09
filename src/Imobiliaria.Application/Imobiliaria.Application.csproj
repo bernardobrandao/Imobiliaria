@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>Imobiliaria.Application</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Necessário para expor métodos de DI (AddApplicationServices) sem referenciar o container completo -->
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="9.0.0" />
+
+    <!-- CQRS: separa comandos (escrita) de queries (leitura) -->
+    <PackageReference Include="MediatR" Version="12.4.1" />
+
+    <!-- Validação de comandos/queries antes de chegar na regra de negócio -->
+    <PackageReference Include="FluentValidation.DependencyInjectionExtensions" Version="11.11.0" />
+
+    <!-- Mapeamento Entity <-> DTO -->
+    <PackageReference Include="AutoMapper" Version="13.0.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Imobiliaria.Domain\Imobiliaria.Domain.csproj" />
+  </ItemGroup>
+
+</Project>

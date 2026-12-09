@@ -1,0 +1,24 @@
+## .NET
+bin/
+obj/
+*.user
+*.suo
+.vs/
+
+## Build results
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+
+## Rider / VS Code
+.idea/
+.vscode/
+
+## User secrets (nunca commitar)
+**/appsettings.Development.json
+**/secrets.json
+
+## OS
+.DS_Store
+Thumbs.db

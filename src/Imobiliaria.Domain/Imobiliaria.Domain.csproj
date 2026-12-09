@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>Imobiliaria.Domain</RootNamespace>
+  </PropertyGroup>
+
+  <!--
+    Domain não referencia NENHUM pacote de infraestrutura (sem EF Core, sem ASP.NET).
+    Regra de ouro da Clean Architecture: o Domain é o centro, não depende de nada.
+  -->
+
+</Project>
