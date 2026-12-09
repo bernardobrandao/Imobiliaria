@@ -3,12 +3,10 @@ using MediatR;
 
 namespace Imobiliaria.Application.Features.Imoveis.Commands.CriarImovel;
 
-/// <summary>
-/// Representa o caso de uso "cadastro de imóvel" descrito no levantamento:
+/// Representa o caso de uso "cadastro de imóvel" descrito no levantamento de requisitos:
 /// tira fotos, registra dados básicos e (opcionalmente) já vincula proprietário(s).
 /// Os campos aqui são os que o formulário de cadastro vai enviar; enums chegam como string
-/// pra não acoplar o contrato da API aos valores numéricos do enum em C#.
-/// </summary>
+
 public class CriarImovelCommand : IRequest<ImovelResponse>
 {
     public string Tipo { get; set; } = null!;           // Casa, Apartamento, SalaComercial, Loja, Terreno, Galpao, Outro

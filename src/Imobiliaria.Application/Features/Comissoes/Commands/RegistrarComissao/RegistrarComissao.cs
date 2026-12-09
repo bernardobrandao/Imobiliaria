@@ -7,10 +7,9 @@ using MediatR;
 
 namespace Imobiliaria.Application.Features.Comissoes.Commands.RegistrarComissao;
 
-/// <summary>
 /// "Existe divisão de comissão entre corretores? R: sim." — por isso o comando aceita
 /// uma lista: uma linha de Comissao é criada por corretor informado.
-/// </summary>
+
 public class RegistrarComissaoCommand : IRequest<List<Guid>>
 {
     public Guid ContratoId { get; set; }

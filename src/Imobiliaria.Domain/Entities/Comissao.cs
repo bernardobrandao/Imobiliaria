@@ -40,7 +40,7 @@ public class Comissao : Entity
     public decimal CalcularValor(decimal valorContrato) =>
         ValorFixo ?? Math.Round(valorContrato * (Percentual!.Value / 100m), 2);
 
-    /// <summary>A comissão é considerada paga quando o negócio é concluído.</summary>
+    /// A comissão é considerada paga quando o negócio é concluído.
     public void MarcarComoPaga()
     {
         if (StatusPagamento == StatusPagamento.Pago)

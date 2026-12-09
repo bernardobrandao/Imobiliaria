@@ -15,11 +15,10 @@ public class NotificacoesController : ControllerBase
 
     public NotificacoesController(IMediator mediator) => _mediator = mediator;
 
-    /// <summary>
     /// Dispara manualmente um ciclo completo (gerar + enviar). O BackgroundService já faz
     /// isso automaticamente no intervalo configurado — este endpoint é útil pra testar
     /// sem esperar o timer, ou pra forçar um envio fora do horário programado.
-    /// </summary>
+
     [HttpPost("processar")]
     [ProducesResponseType(typeof(object), StatusCodes.Status200OK)]
     public async Task<IActionResult> Processar(CancellationToken ct)

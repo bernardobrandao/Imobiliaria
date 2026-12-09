@@ -9,11 +9,11 @@ using MediatR;
 
 namespace Imobiliaria.Application.Features.Contratos.Venda.Commands.CriarContratoVenda;
 
-/// <summary>
+
 /// Diferente da locação, a venda NÃO conclui o negócio na assinatura do contrato:
 /// o imóvel só vira Vendido quando o ARRAS é assinado (ver RegistrarAssinaturaArras).
 /// Por isso aqui o imóvel só avança até EmNegociacao.
-/// </summary>
+
 public class CriarContratoVendaCommand : IRequest<ContratoVendaResponse>
 {
     public Guid ImovelId { get; set; }

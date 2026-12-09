@@ -2,10 +2,9 @@ using Imobiliaria.Domain.Common;
 
 namespace Imobiliaria.Domain.Entities;
 
-/// <summary>
 /// Registro de auditoria. Criado automaticamente pelo SaveChangesInterceptor
 /// na Infrastructure — nenhuma outra parte do sistema deve criar isso manualmente.
-/// </summary>
+
 public class LogAuditoria : Entity
 {
     public Guid UsuarioId { get; private set; }

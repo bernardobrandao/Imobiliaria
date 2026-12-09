@@ -117,11 +117,11 @@ public class RelatorioQueryService : IRelatorioQueryService
     public Task<List<NegocioPorCorretorResponse>> ObterLocacoesPorCorretorAsync(CancellationToken ct = default) =>
         ObterNegociosPorCorretorAsync(TipoContrato.Locacao, ct);
 
-    /// <summary>
+    /// 
     /// "Vendas/locações por corretor" são derivadas da tabela Comissao — é ela que liga
     /// Contrato a Corretor (o Contrato em si não tem corretor "responsável" único,
     /// conforme o levantamento: "Existe um corretor responsável pelo imóvel? R: não").
-    /// </summary>
+    /// 
     private async Task<List<NegocioPorCorretorResponse>> ObterNegociosPorCorretorAsync(TipoContrato tipo, CancellationToken ct)
     {
         var linhas = await _db.Comissoes

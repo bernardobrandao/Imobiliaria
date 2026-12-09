@@ -3,11 +3,11 @@ using Imobiliaria.Domain.Enums;
 
 namespace Imobiliaria.Domain.Entities;
 
-/// <summary>
+/// 
 /// Classe base abstrata para contratos. Mapeada como TPT no EF Core:
 /// a tabela Contrato guarda os campos comuns, e ContratoVenda/ContratoLocacao
 /// guardam os campos específicos de cada tipo de negócio.
-/// </summary>
+/// 
 public abstract class Contrato : AuditableEntity
 {
     public Guid ImovelId { get; private set; }

@@ -3,7 +3,7 @@ using MediatR;
 
 namespace Imobiliaria.Application.Features.Contratos.Locacao.Queries.ListarContratosVencendo;
 
-/// <summary>Item explícito do dashboard pedido no levantamento: "contratos próximos do vencimento".</summary>
+/// Item explícito do dashboard pedido no levantamento: "contratos próximos do vencimento".
 public class ListarContratosVencendoQuery : IRequest<List<ContratoVencendoResponse>>
 {
     public int Dias { get; set; } = 30;

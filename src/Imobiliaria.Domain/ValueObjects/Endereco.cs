@@ -2,10 +2,8 @@ using Imobiliaria.Domain.Common;
 
 namespace Imobiliaria.Domain.ValueObjects;
 
-/// <summary>
 /// Value Object de endereço. Imutável — para "alterar" o endereço de um imóvel,
 /// substitui-se a instância inteira (ver Imovel.AtualizarEndereco).
-/// </summary>
 public sealed class Endereco : IEquatable<Endereco>
 {
     public string Logradouro { get; }

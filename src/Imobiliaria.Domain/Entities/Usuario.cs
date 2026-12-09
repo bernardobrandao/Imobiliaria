@@ -28,10 +28,10 @@ public class Usuario : AuditableEntity
         PerfilId = perfilId;
     }
 
-    /// <summary>
+    /// 
     /// A senha já deve chegar hasheada aqui — o hashing é responsabilidade da Infrastructure
     /// (ASP.NET Identity PasswordHasher), o Domain só guarda o resultado.
-    /// </summary>
+    /// 
     public static Usuario Criar(string nome, string email, string senhaHash, Guid perfilId) =>
         new(nome, email, senhaHash, perfilId);
 

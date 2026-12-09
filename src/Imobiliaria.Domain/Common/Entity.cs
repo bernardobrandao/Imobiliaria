@@ -1,9 +1,9 @@
 namespace Imobiliaria.Domain.Common;
 
-/// <summary>
+ 
 /// Classe base para todas as entidades do domínio.
 /// Igualdade é feita por identidade (Id), nunca por valor dos campos.
-/// </summary>
+
 public abstract class Entity
 {
     public Guid Id { get; protected set; }

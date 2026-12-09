@@ -9,18 +9,17 @@ using MediatR;
 
 namespace Imobiliaria.Application.Features.Financeiro.Boletos.Commands.GerarBoleto;
 
-/// <summary>
 /// Substitui a geração manual de boleto relatada no levantamento como a tarefa que
 /// mais toma tempo dos funcionários. Um boleto por competência (mês/ano) por contrato.
-/// </summary>
+
 public class GerarBoletoCommand : IRequest<BoletoResponse>
 {
     public Guid ContratoLocacaoId { get; set; }
 
-    /// <summary>Formato "AAAA-MM". Se não informado, usa o mês corrente.</summary>
+    /// Formato "AAAA-MM". Se não informado, usa o mês corrente.
     public string? Competencia { get; set; }
 
-    /// <summary>Pix ou Ted — como vocês relataram que o repasse é feito hoje.</summary>
+    /// Pix ou Ted — como vocês relataram que o repasse é feito hoje.
     public string FormaPagamentoRepasse { get; set; } = "Pix";
 }
 
@@ -127,12 +126,10 @@ public class GerarBoletoCommandHandler : IRequestHandler<GerarBoletoCommand, Bol
         var diasNoMes = DateTime.DaysInMonth(ano, mes);
         return new DateOnly(ano, mes, Math.Min(diaVencimento, diasNoMes));
     }
-
-    /// <summary>
     /// Divide o valor do boleto igualmente entre os proprietários vinculados ao imóvel.
     /// O último proprietário absorve o resto da divisão (centavos), pra soma sempre bater
     /// exatamente com o valor do boleto.
-    /// </summary>
+
     private static List<RepasseProprietario> CriarRepasses(
         Boleto boleto, IReadOnlyCollection<Guid> proprietarioIds, FormaPagamentoRepasse formaPagamento)
     {

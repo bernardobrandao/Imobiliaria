@@ -32,7 +32,7 @@ public class ContratoLocacao : Contrato
         TipoGarantiaLocacao tipoGarantia, int diaVencimento, IndiceReajuste indiceReajuste) =>
         new(imovelId, clienteId, valorNegociado, dataInicio, tipoGarantia, diaVencimento, indiceReajuste);
 
-    /// <summary>Aplica o reajuste anual e agenda o próximo para 12 meses à frente.</summary>
+    /// Aplica o reajuste anual e agenda o próximo para 12 meses à frente.
     public void AplicarReajuste(decimal novoValorAluguel)
     {
         if (novoValorAluguel <= 0)
@@ -44,10 +44,10 @@ public class ContratoLocacao : Contrato
 
     public void DefinirRenovacao(TipoRenovacaoContrato tipo) => RenovacaoTipo = tipo;
 
-    /// <summary>
+    /// 
     /// Fluxo relatado no levantamento: cliente formaliza por e-mail, combina-se a saída
     /// e é gerado um documento de rescisão.
-    /// </summary>
+    /// 
     public void Rescindir(DateOnly dataRescisao, string motivo)
     {
         if (string.IsNullOrWhiteSpace(motivo))

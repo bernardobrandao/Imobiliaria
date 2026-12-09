@@ -16,7 +16,7 @@ public class VisitasController : ControllerBase
 
     public VisitasController(IMediator mediator) => _mediator = mediator;
 
-    /// <summary>Agenda uma visita a um imóvel.</summary>
+    /// Agenda uma visita a um imóvel.
     [HttpPost]
     [ProducesResponseType(typeof(VisitaResponse), StatusCodes.Status201Created)]
     [ProducesResponseType(StatusCodes.Status422UnprocessableEntity)]
@@ -26,7 +26,7 @@ public class VisitasController : ControllerBase
         return CreatedAtAction(nameof(Agendar), new { id = visita.Id }, visita);
     }
 
-    /// <summary>Registra o feedback do cliente após a visita (nem sempre existe, segundo o levantamento).</summary>
+    /// Registra o feedback do cliente após a visita (nem sempre existe).
     [HttpPatch("{id:guid}/feedback")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]

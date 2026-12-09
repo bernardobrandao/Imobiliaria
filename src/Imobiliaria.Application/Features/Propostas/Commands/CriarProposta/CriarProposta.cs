@@ -7,8 +7,6 @@ using MediatR;
 
 namespace Imobiliaria.Application.Features.Propostas.Commands.CriarProposta;
 
-/// <summary>"É possível existir mais de uma proposta simultaneamente? R: não." — o Validator
-/// garante isso checando se já existe proposta Enviada pendente pro mesmo imóvel.</summary>
 public class CriarPropostaCommand : IRequest<PropostaResponse>
 {
     public Guid ImovelId { get; set; }

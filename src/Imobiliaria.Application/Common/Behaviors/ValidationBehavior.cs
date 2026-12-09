@@ -4,11 +4,6 @@ using ValidationException = Imobiliaria.Application.Common.Exceptions.Validation
 
 namespace Imobiliaria.Application.Common.Behaviors;
 
-/// <summary>
-/// Roda antes de QUALQUER handler: se existir um IValidator&lt;TRequest&gt; registrado
-/// para o comando/query, valida e lança ValidationException se algo estiver errado.
-/// Assim os handlers nunca precisam validar entrada manualmente — só regra de negócio.
-/// </summary>
 public class ValidationBehavior<TRequest, TResponse> : IPipelineBehavior<TRequest, TResponse>
     where TRequest : IRequest<TResponse>
 {

@@ -6,14 +6,14 @@ using MediatR;
 
 namespace Imobiliaria.Application.Features.Notificacoes.Commands.GerarNotificacoesPendentes;
 
-/// <summary>
+/// 
 /// Varre os eventos que o levantamento definiu como gatilho de alerta: contrato próximo
 /// do vencimento, aluguel atrasado, reajuste de aluguel e visita agendada — sempre por
 /// e-mail e WhatsApp, como especificado. Idempotente: rodar de novo no mesmo dia não duplica.
-/// </summary>
+/// 
 public class GerarNotificacoesPendentesCommand : IRequest<int>
 {
-    /// <summary>Quantos dias de antecedência contam como "próximo do vencimento/reajuste".</summary>
+    /// Quantos dias de antecedência contam como "próximo do vencimento/reajuste".
     public int DiasDeAntecedencia { get; set; } = 7;
 }
 

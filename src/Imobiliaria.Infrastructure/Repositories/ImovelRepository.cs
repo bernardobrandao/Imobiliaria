@@ -54,12 +54,12 @@ public class ImovelRepository : IImovelRepository
         await SincronizarVinculosAsync(imovel, ct);
     }
 
-    /// <summary>
+    /// 
     /// Popula Imovel.ProprietarioIds / CorretorIds a partir das tabelas de junção.
     /// Necessário porque o EF não mapeia essas listas diretamente (ver ImovelConfigurations.cs).
     /// Usa reflection para preencher os campos privados, já que o domínio não expõe setters
     /// públicos para essas coleções (de propósito, ver Imovel.VincularProprietario/Corretor).
-    /// </summary>
+    /// 
     private async Task CarregarVinculosAsync(Imovel imovel, CancellationToken ct)
     {
         var proprietarioIds = await _db.Set<ImovelProprietarioRow>()
@@ -76,10 +76,10 @@ public class ImovelRepository : IImovelRepository
         foreach (var cid in corretorIds) imovel.VincularCorretor(cid);
     }
 
-    /// <summary>
+    /// 
     /// Faz o diff entre o estado atual das tabelas de junção e o que está em
     /// imovel.ProprietarioIds/CorretorIds, e aplica só os inserts/deletes necessários.
-    /// </summary>
+    /// 
     private async Task SincronizarVinculosAsync(Imovel imovel, CancellationToken ct)
     {
         var proprietarioRowsAtuais = await _db.Set<ImovelProprietarioRow>()

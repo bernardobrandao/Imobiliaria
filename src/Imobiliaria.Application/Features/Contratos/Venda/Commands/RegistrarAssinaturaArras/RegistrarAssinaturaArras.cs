@@ -7,8 +7,8 @@ using MediatR;
 
 namespace Imobiliaria.Application.Features.Contratos.Venda.Commands.RegistrarAssinaturaArras;
 
-/// <summary>"Em que momento a venda é considerada concluída? R: quando é assinado o
-/// documento chamado 'ARRAS'." — este comando é esse exato momento.</summary>
+/// "Em que momento a venda é considerada concluída? R: quando é assinado o
+/// documento chamado 'ARRAS'." — este comando é esse exato momento.
 public class RegistrarAssinaturaArrasCommand : IRequest
 {
     public Guid ContratoVendaId { get; set; }

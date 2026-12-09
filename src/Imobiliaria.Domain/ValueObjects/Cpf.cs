@@ -1,11 +1,8 @@
 using Imobiliaria.Domain.Common;
 
 namespace Imobiliaria.Domain.ValueObjects;
-
-/// <summary>
 /// Value Object para CPF. Garante que nenhum CPF inválido entre no sistema,
 /// independente de qual entidade (Cliente, Proprietario, Corretor) o utiliza.
-/// </summary>
 public sealed class Cpf : IEquatable<Cpf>
 {
     public string Numero { get; }
@@ -55,7 +52,7 @@ public sealed class Cpf : IEquatable<Cpf>
     private static int CalcularSoma(string digitos, int[] multiplicadores) =>
         digitos.Select((c, i) => (c - '0') * multiplicadores[i]).Sum();
 
-    /// <summary>Formato exibível: 000.000.000-00</summary>
+    /// Formato exibível: 000.000.000-00
     public string Formatado => $"{Numero[..3]}.{Numero[3..6]}.{Numero[6..9]}-{Numero[9..]}";
 
     public bool Equals(Cpf? other) => other is not null && Numero == other.Numero;

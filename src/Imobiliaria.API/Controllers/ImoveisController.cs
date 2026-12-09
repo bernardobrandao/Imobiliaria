@@ -17,7 +17,7 @@ public class ImoveisController : ControllerBase
 
     public ImoveisController(IMediator mediator) => _mediator = mediator;
 
-    /// <summary>Cadastra um novo imóvel.</summary>
+    /// Cadastra um novo imóvel.
     [HttpPost]
     [ProducesResponseType(typeof(ImovelResponse), StatusCodes.Status201Created)]
     [ProducesResponseType(StatusCodes.Status422UnprocessableEntity)]
@@ -28,7 +28,7 @@ public class ImoveisController : ControllerBase
         return CreatedAtAction(nameof(ObterPorId), new { id = imovel.Id }, imovel);
     }
 
-    /// <summary>Lista os imóveis disponíveis.</summary>
+    /// Lista os imóveis disponíveis.
     [HttpGet]
     [ProducesResponseType(typeof(List<ImovelResponse>), StatusCodes.Status200OK)]
     public async Task<ActionResult<List<ImovelResponse>>> ListarDisponiveis(CancellationToken ct)
@@ -37,7 +37,7 @@ public class ImoveisController : ControllerBase
         return Ok(imoveis);
     }
 
-    /// <summary>Obtém os detalhes de um imóvel.</summary>
+    /// Obtém os detalhes de um imóvel.
     [HttpGet("{id:guid}")]
     [ProducesResponseType(typeof(ImovelDetalhesResponse), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]

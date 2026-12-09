@@ -139,10 +139,10 @@ public class Imovel : AuditableEntity
         MarcarComoAtualizado();
     }
 
-    /// <summary>
+    /// 
     /// Transições de status válidas: Disponivel -> EmNegociacao -> Vendido/Alugado.
     /// Um imóvel Vendido ou Alugado só volta a ficar Disponivel via ação explícita (ex: rescisão).
-    /// </summary>
+    /// 
     public void AlterarStatus(StatusImovel novoStatus)
     {
         var transicoesValidas = new Dictionary<StatusImovel, StatusImovel[]>

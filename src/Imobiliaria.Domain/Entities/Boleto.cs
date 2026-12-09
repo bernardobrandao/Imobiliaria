@@ -45,7 +45,7 @@ public class Boleto : Entity
         Status = StatusBoleto.Pago;
     }
 
-    /// <summary>Chamado por um job diário comparando DataVencimento com a data atual.</summary>
+    /// Chamado por um job diário comparando DataVencimento com a data atual.
     public void MarcarComoAtrasadoSeVencido(decimal? multa = null, decimal? juros = null)
     {
         if (Status != StatusBoleto.Pendente) return;

@@ -15,7 +15,7 @@ public class ComissoesController : ControllerBase
 
     public ComissoesController(IMediator mediator) => _mediator = mediator;
 
-    /// <summary>Registra a(s) comissão(ões) de um contrato, já dividida entre os corretores informados.</summary>
+    /// Registra a(s) comissão(ões) de um contrato, já dividida entre os corretores informados.
     [HttpPost]
     [ProducesResponseType(typeof(List<Guid>), StatusCodes.Status201Created)]
     [ProducesResponseType(StatusCodes.Status422UnprocessableEntity)]
@@ -25,7 +25,7 @@ public class ComissoesController : ControllerBase
         return Created(string.Empty, ids);
     }
 
-    /// <summary>Marca uma comissão como paga — normalmente quando o negócio é concluído.</summary>
+    /// Marca uma comissão como paga — normalmente quando o negócio é concluído.
     [HttpPatch("{id:guid}/pagamento")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     public async Task<IActionResult> MarcarComoPaga(Guid id, CancellationToken ct)

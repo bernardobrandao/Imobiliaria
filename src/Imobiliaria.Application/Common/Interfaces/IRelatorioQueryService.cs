@@ -2,11 +2,6 @@ using Imobiliaria.Application.Features.Relatorios.Common;
 
 namespace Imobiliaria.Application.Common.Interfaces;
 
-/// <summary>
-/// Serviço de leitura agregada — diferente dos repositórios (que giram em torno de UM
-/// agregado por vez), aqui a implementação consulta várias tabelas ao mesmo tempo pra
-/// montar números consolidados. É leitura pura, então não passa pelo Domain.
-/// </summary>
 public interface IRelatorioQueryService
 {
     Task<DashboardResponse> ObterDashboardAsync(CancellationToken ct = default);

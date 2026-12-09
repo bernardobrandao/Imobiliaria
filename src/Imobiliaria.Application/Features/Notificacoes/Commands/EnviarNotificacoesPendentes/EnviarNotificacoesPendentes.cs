@@ -75,10 +75,10 @@ public class EnviarNotificacoesPendentesCommandHandler : IRequestHandler<EnviarN
         return enviadas;
     }
 
-    /// <summary>
+    
     /// Resolve quem é o "Locatário" (destinatário) e a mensagem, de acordo com o tipo
     /// de notificação — cada tipo aponta pra uma entidade diferente via ReferenciaId.
-    /// </summary>
+   
     private async Task<(Cliente Cliente, string Mensagem)?> ResolverDestinatarioAsync(
         Notificacao notificacao, CancellationToken ct)
     {

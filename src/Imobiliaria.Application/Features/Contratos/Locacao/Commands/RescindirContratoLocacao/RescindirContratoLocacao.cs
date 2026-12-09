@@ -7,10 +7,10 @@ using MediatR;
 
 namespace Imobiliaria.Application.Features.Contratos.Locacao.Commands.RescindirContratoLocacao;
 
-/// <summary>
+
 /// Fluxo relatado no levantamento: cliente formaliza por e-mail, combina-se a saída
 /// e é gerado um documento de rescisão. Aqui registramos a decisão já tomada.
-/// </summary>
+
 public class RescindirContratoLocacaoCommand : IRequest
 {
     public Guid ContratoLocacaoId { get; set; }

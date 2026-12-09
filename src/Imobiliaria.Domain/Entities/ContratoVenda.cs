@@ -22,10 +22,10 @@ public class ContratoVenda : Contrato
         DateOnly dataInicio, FormaPagamentoVenda formaPagamento) =>
         new(imovelId, clienteId, valorNegociado, dataInicio, formaPagamento);
 
-    /// <summary>
+
     /// Segue o fluxo relatado no levantamento: documentação -> banco (se financiamento) ->
     /// certidões -> ITBI -> cartório. A venda só é considerada concluída na assinatura do ARRAS.
-    /// </summary>
+    
     public void AvancarEtapa(EtapaVenda proximaEtapa)
     {
         if (proximaEtapa <= EtapaAtual)
@@ -35,7 +35,7 @@ public class ContratoVenda : Contrato
         MarcarComoAtualizado();
     }
 
-    /// <summary>A venda é considerada concluída quando o documento ARRAS é assinado.</summary>
+    /// A venda é considerada concluída quando o documento ARRAS é assinado.
     public void RegistrarAssinaturaArras(DateOnly data)
     {
         DataAssinaturaArras = data;

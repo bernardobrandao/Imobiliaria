@@ -21,9 +21,9 @@ public class ContratosController : ControllerBase
 
     public ContratosController(IMediator mediator) => _mediator = mediator;
 
-    /// <summary>
+    /// 
     /// Fecha um contrato de locação: cria o contrato e altera o status do imóvel para Alugado.
-    /// </summary>
+    /// 
     [HttpPost("locacao")]
     [ProducesResponseType(typeof(ContratoLocacaoResponse), StatusCodes.Status201Created)]
     [ProducesResponseType(StatusCodes.Status422UnprocessableEntity)]
@@ -34,7 +34,7 @@ public class ContratosController : ControllerBase
         return CreatedAtAction(nameof(CriarLocacao), new { id = contrato.Id }, contrato);
     }
 
-    /// <summary>Rescinde um contrato de locação e libera o imóvel de volta pra Disponível.</summary>
+    /// Rescinde um contrato de locação e libera o imóvel de volta pra Disponível.
     [HttpPatch("locacao/{id:guid}/rescisao")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     public async Task<IActionResult> RescindirLocacao(
@@ -45,7 +45,7 @@ public class ContratosController : ControllerBase
         return NoContent();
     }
 
-    /// <summary>Inicia um contrato de venda. O imóvel só é marcado como Vendido na assinatura do ARRAS.</summary>
+    /// Inicia um contrato de venda. O imóvel só é marcado como Vendido na assinatura do ARRAS.
     [HttpPost("venda")]
     [ProducesResponseType(typeof(ContratoVendaResponse), StatusCodes.Status201Created)]
     [ProducesResponseType(StatusCodes.Status422UnprocessableEntity)]
@@ -56,7 +56,7 @@ public class ContratosController : ControllerBase
         return CreatedAtAction(nameof(CriarVenda), new { id = contrato.Id }, contrato);
     }
 
-    /// <summary>Avança a etapa da venda (Banco, Certidões, ITBI, Cartório).</summary>
+    /// Avança a etapa da venda (Banco, Certidões, ITBI, Cartório).
     [HttpPatch("venda/{id:guid}/etapa")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     public async Task<IActionResult> AvancarEtapaVenda(
@@ -67,7 +67,7 @@ public class ContratosController : ControllerBase
         return NoContent();
     }
 
-    /// <summary>Registra a assinatura do ARRAS — momento em que a venda é considerada concluída.</summary>
+    /// Registra a assinatura do ARRAS — momento em que a venda é considerada concluída.
     [HttpPatch("venda/{id:guid}/arras")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     public async Task<IActionResult> RegistrarArras(
@@ -78,7 +78,7 @@ public class ContratosController : ControllerBase
         return NoContent();
     }
 
-    /// <summary>Lista contratos de locação com fim ou reajuste próximos (dashboard: "contratos próximos do vencimento").</summary>
+    /// Lista contratos de locação com fim ou reajuste próximos (dashboard: "contratos próximos do vencimento").
     [HttpGet("locacao/vencendo")]
     [ProducesResponseType(typeof(List<ContratoVencendoResponse>), StatusCodes.Status200OK)]
     public async Task<ActionResult<List<ContratoVencendoResponse>>> ListarLocacoesVencendo(

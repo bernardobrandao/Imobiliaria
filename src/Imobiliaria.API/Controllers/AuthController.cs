@@ -15,7 +15,7 @@ public class AuthController : ControllerBase
 
     public AuthController(IMediator mediator) => _mediator = mediator;
 
-    /// <summary>Autentica um usuário e retorna o JWT a ser usado nos demais endpoints.</summary>
+    /// Autentica um usuário e retorna o JWT a ser usado nos demais endpoints.
     [HttpPost("login")]
     [ProducesResponseType(typeof(AuthResponse), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]

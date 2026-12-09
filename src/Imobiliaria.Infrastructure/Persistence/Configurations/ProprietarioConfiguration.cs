@@ -17,7 +17,6 @@ public class ProprietarioConfiguration : IEntityTypeConfiguration<Proprietario>
         builder.Property(p => p.CriadoEm).IsRequired();
 
         // Value Object Cpf: mapeado como coluna simples (Numero), com índice único.
-        // Usamos OwnsOne porque Cpf.Criar() já garante que só CPFs válidos chegam aqui.
         builder.OwnsOne(p => p.Cpf, cpf =>
         {
             cpf.Property(c => c.Numero).HasColumnName("Cpf").HasMaxLength(14).IsRequired();

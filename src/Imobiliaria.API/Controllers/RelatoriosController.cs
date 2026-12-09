@@ -17,11 +17,10 @@ public class RelatoriosController : ControllerBase
 
     public RelatoriosController(IMediator mediator) => _mediator = mediator;
 
-    /// <summary>
     /// Resumo do dashboard: visitas de hoje, propostas em andamento, contratos vencendo,
     /// aluguéis atrasados, valor a receber, novos clientes e imóveis cadastrados — os
     /// mesmos números pedidos no levantamento pra tela inicial do sistema.
-    /// </summary>
+ 
     [HttpGet("dashboard")]
     [ProducesResponseType(typeof(DashboardResponse), StatusCodes.Status200OK)]
     public async Task<ActionResult<DashboardResponse>> Dashboard(CancellationToken ct)
@@ -30,7 +29,7 @@ public class RelatoriosController : ControllerBase
         return Ok(dashboard);
     }
 
-    /// <summary>Quantidade de imóveis por status (Disponível, Em negociação, Vendido, Alugado).</summary>
+    /// Quantidade de imóveis por status (Disponível, Em negociação, Vendido, Alugado).
     [HttpGet("imoveis-por-status")]
     [ProducesResponseType(typeof(List<ImovelPorStatusResponse>), StatusCodes.Status200OK)]
     public async Task<ActionResult<List<ImovelPorStatusResponse>>> ImoveisPorStatus(CancellationToken ct)
@@ -39,7 +38,7 @@ public class RelatoriosController : ControllerBase
         return Ok(relatorio);
     }
 
-    /// <summary>Relatório de inadimplência (boletos em atraso).</summary>
+    /// Relatório de inadimplência (boletos em atraso).
     [HttpGet("inadimplencia")]
     [Authorize(Policy = "Financeiro")]
     [ProducesResponseType(typeof(List<BoletoAtrasadoResponse>), StatusCodes.Status200OK)]
@@ -49,7 +48,7 @@ public class RelatoriosController : ControllerBase
         return Ok(relatorio);
     }
 
-    /// <summary>Relatório de inadimplência em CSV (abre direto no Excel).</summary>
+    /// Relatório de inadimplência em CSV (abre direto no Excel).
     [HttpGet("inadimplencia/exportar")]
     [Authorize(Policy = "Financeiro")]
     public async Task<IActionResult> ExportarInadimplencia(CancellationToken ct)
@@ -64,7 +63,7 @@ public class RelatoriosController : ControllerBase
         return ArquivoCsv(csv.ToString(), "inadimplencia.csv");
     }
 
-    /// <summary>Repasses aos proprietários, com filtro opcional de período (por vencimento do boleto).</summary>
+    /// Repasses aos proprietários, com filtro opcional de período (por vencimento do boleto).
     [HttpGet("repasses")]
     [Authorize(Policy = "Financeiro")]
     [ProducesResponseType(typeof(List<RepasseRelatorioResponse>), StatusCodes.Status200OK)]
@@ -75,7 +74,7 @@ public class RelatoriosController : ControllerBase
         return Ok(relatorio);
     }
 
-    /// <summary>Comissões acumuladas por corretor (pendente vs. pago).</summary>
+    /// Comissões acumuladas por corretor (pendente vs. pago).
     [HttpGet("comissoes-por-corretor")]
     [Authorize(Policy = "Financeiro")]
     [ProducesResponseType(typeof(List<ComissaoPorCorretorResponse>), StatusCodes.Status200OK)]
@@ -85,7 +84,7 @@ public class RelatoriosController : ControllerBase
         return Ok(relatorio);
     }
 
-    /// <summary>Vendas concluídas por corretor.</summary>
+    /// Vendas concluídas por corretor.
     [HttpGet("vendas-por-corretor")]
     [ProducesResponseType(typeof(List<NegocioPorCorretorResponse>), StatusCodes.Status200OK)]
     public async Task<ActionResult<List<NegocioPorCorretorResponse>>> VendasPorCorretor(CancellationToken ct)
@@ -94,7 +93,7 @@ public class RelatoriosController : ControllerBase
         return Ok(relatorio);
     }
 
-    /// <summary>Locações fechadas por corretor.</summary>
+    /// Locações fechadas por corretor.
     [HttpGet("locacoes-por-corretor")]
     [ProducesResponseType(typeof(List<NegocioPorCorretorResponse>), StatusCodes.Status200OK)]
     public async Task<ActionResult<List<NegocioPorCorretorResponse>>> LocacoesPorCorretor(CancellationToken ct)
@@ -103,7 +102,7 @@ public class RelatoriosController : ControllerBase
         return Ok(relatorio);
     }
 
-    /// <summary>Faturamento (aluguéis recebidos + vendas concluídas) num período.</summary>
+    /// Faturamento (aluguéis recebidos + vendas concluídas) num período.
     [HttpGet("faturamento")]
     [Authorize(Policy = "Financeiro")]
     [ProducesResponseType(typeof(FaturamentoResponse), StatusCodes.Status200OK)]
@@ -114,7 +113,7 @@ public class RelatoriosController : ControllerBase
         return Ok(relatorio);
     }
 
-    /// <summary>Faturamento em CSV (abre direto no Excel).</summary>
+    /// Faturamento em CSV (abre direto no Excel).
     [HttpGet("faturamento/exportar")]
     [Authorize(Policy = "Financeiro")]
     public async Task<IActionResult> ExportarFaturamento(

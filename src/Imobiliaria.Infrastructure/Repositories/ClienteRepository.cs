@@ -15,8 +15,7 @@ public class ClienteRepository : IClienteRepository
             .Include(c => c.Documentos)
             .FirstOrDefaultAsync(c => c.Id == id, ct);
 
-    // Cpf é um Value Object (OwnsOne) mapeado na mesma tabela Cliente — dá pra
-    // acessar Cliente.Cpf.Numero direto no LINQ, o EF traduz pra coluna "Cpf".
+    // Cpf é um Value Object (OwnsOne) mapeado na mesma tabela Cliente
     public Task<bool> ExisteCpfAsync(string cpf, CancellationToken ct = default) =>
         _db.Clientes.AnyAsync(c => c.Cpf.Numero == cpf, ct);
 

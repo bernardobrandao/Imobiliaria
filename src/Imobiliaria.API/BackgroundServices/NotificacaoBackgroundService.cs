@@ -4,11 +4,6 @@ using MediatR;
 
 namespace Imobiliaria.API.BackgroundServices;
 
-/// <summary>
-/// Roda em loop, a cada intervalo configurado, gerando notificações pra eventos novos
-/// e enviando as pendentes. Usa IServiceScopeFactory porque BackgroundService é Singleton,
-/// mas o MediatR/DbContext são Scoped — precisa de um escopo novo a cada rodada.
-/// </summary>
 public class NotificacaoBackgroundService : BackgroundService
 {
     private readonly IServiceScopeFactory _scopeFactory;

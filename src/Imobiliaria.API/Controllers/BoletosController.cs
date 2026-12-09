@@ -17,7 +17,7 @@ public class BoletosController : ControllerBase
 
     public BoletosController(IMediator mediator) => _mediator = mediator;
 
-    /// <summary>Gera o boleto do mês para um contrato de locação, já com os repasses aos proprietários.</summary>
+    /// Gera o boleto do mês para um contrato de locação, já com os repasses aos proprietários.
     [HttpPost]
     [ProducesResponseType(typeof(BoletoResponse), StatusCodes.Status201Created)]
     [ProducesResponseType(StatusCodes.Status422UnprocessableEntity)]
@@ -27,7 +27,7 @@ public class BoletosController : ControllerBase
         return CreatedAtAction(nameof(Gerar), new { id = boleto.Id }, boleto);
     }
 
-    /// <summary>Registra o pagamento de um boleto.</summary>
+    /// Registra o pagamento de um boleto.
     [HttpPatch("{id:guid}/pagamento")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     public async Task<IActionResult> RegistrarPagamento(
@@ -38,7 +38,7 @@ public class BoletosController : ControllerBase
         return NoContent();
     }
 
-    /// <summary>Lista boletos em atraso (dashboard: "aluguéis atrasados").</summary>
+    /// Lista boletos em atraso (dashboard: "aluguéis atrasados").
     [HttpGet("atrasados")]
     [ProducesResponseType(typeof(List<BoletoAtrasadoResponse>), StatusCodes.Status200OK)]
     public async Task<ActionResult<List<BoletoAtrasadoResponse>>> ListarAtrasados(CancellationToken ct)

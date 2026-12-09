@@ -11,7 +11,6 @@ public class UsuarioRepository : IUsuarioRepository
     public UsuarioRepository(Persistence.AppDbContext db) => _db = db;
 
     // Sem AsNoTracking de propósito: o LoginCommandHandler chama usuario.RegistrarAcesso()
-    // depois de buscar, e precisa que o EF Core continue rastreando a entidade pra persistir isso.
     public Task<Usuario?> ObterPorEmailAsync(string email, CancellationToken ct = default) =>
         _db.Usuarios.FirstOrDefaultAsync(u => u.Email == email.ToLower(), ct);
 

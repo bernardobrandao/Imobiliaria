@@ -5,9 +5,6 @@ using MediatR;
 
 namespace Imobiliaria.Application.Features.Comissoes.Commands.MarcarComissaoPaga;
 
-/// <summary>"Quando a comissão é considerada paga? R: quando o negócio é concluído."
-/// A Application não decide isso sozinha — é o corretor/financeiro que aciona esse comando
-/// no momento em que confirma que o negócio (venda ou locação) foi concluído.</summary>
 public class MarcarComissaoPagaCommand : IRequest
 {
     public Guid ComissaoId { get; set; }

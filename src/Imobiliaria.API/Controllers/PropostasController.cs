@@ -17,7 +17,7 @@ public class PropostasController : ControllerBase
 
     public PropostasController(IMediator mediator) => _mediator = mediator;
 
-    /// <summary>Registra uma proposta de compra para um imóvel.</summary>
+    /// Registra uma proposta de compra para um imóvel.
     [HttpPost]
     [ProducesResponseType(typeof(PropostaResponse), StatusCodes.Status201Created)]
     [ProducesResponseType(StatusCodes.Status422UnprocessableEntity)]
@@ -27,7 +27,7 @@ public class PropostasController : ControllerBase
         return CreatedAtAction(nameof(Criar), new { id = proposta.Id }, proposta);
     }
 
-    /// <summary>Aceita a proposta — move o imóvel para "Em negociação".</summary>
+    /// Aceita a proposta — move o imóvel para "Em negociação".
     [HttpPatch("{id:guid}/aceitar")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     public async Task<IActionResult> Aceitar(Guid id, CancellationToken ct)
@@ -36,7 +36,7 @@ public class PropostasController : ControllerBase
         return NoContent();
     }
 
-    /// <summary>Recusa a proposta.</summary>
+    /// Recusa a proposta.
     [HttpPatch("{id:guid}/recusar")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     public async Task<IActionResult> Recusar(Guid id, CancellationToken ct)

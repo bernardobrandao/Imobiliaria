@@ -17,7 +17,7 @@ public class ClientesController : ControllerBase
 
     public ClientesController(IMediator mediator) => _mediator = mediator;
 
-    /// <summary>Cadastra um novo cliente/interessado, com preferência de busca opcional.</summary>
+    /// Cadastra um novo cliente/interessado, com preferência de busca opcional.
     [HttpPost]
     [ProducesResponseType(typeof(ClienteResponse), StatusCodes.Status201Created)]
     [ProducesResponseType(StatusCodes.Status422UnprocessableEntity)]
@@ -27,7 +27,7 @@ public class ClientesController : ControllerBase
         return CreatedAtAction(nameof(ObterPorId), new { id = cliente.Id }, cliente);
     }
 
-    /// <summary>Lista todos os clientes cadastrados.</summary>
+    /// Lista todos os clientes cadastrados.
     [HttpGet]
     [ProducesResponseType(typeof(List<ClienteResponse>), StatusCodes.Status200OK)]
     public async Task<ActionResult<List<ClienteResponse>>> Listar(CancellationToken ct)
@@ -36,7 +36,7 @@ public class ClientesController : ControllerBase
         return Ok(clientes);
     }
 
-    /// <summary>Obtém um cliente pelo Id.</summary>
+    /// Obtém um cliente pelo Id.
     [HttpGet("{id:guid}")]
     [ProducesResponseType(typeof(ClienteResponse), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]

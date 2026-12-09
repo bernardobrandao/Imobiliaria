@@ -4,11 +4,9 @@ using Imobiliaria.Domain.Common;
 using ValidationException = Imobiliaria.Application.Common.Exceptions.ValidationException;
 
 namespace Imobiliaria.API.Middlewares;
-
-/// <summary>
 /// Captura exceções de negócio (Domain/Application) e traduz para respostas HTTP
 /// padronizadas, no formato do RFC 7807 (ProblemDetails), sem vazar stack trace pro cliente.
-/// </summary>
+
 public class ExceptionHandlingMiddleware
 {
     private readonly RequestDelegate _next;

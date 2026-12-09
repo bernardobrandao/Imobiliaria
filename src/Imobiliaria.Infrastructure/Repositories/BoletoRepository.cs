@@ -18,7 +18,6 @@ public class BoletoRepository : IBoletoRepository
         _db.Boletos.AnyAsync(b => b.ContratoLocacaoId == contratoLocacaoId && b.Competencia == competencia, ct);
 
     // Considera tanto os já marcados como Atrasado quanto os Pendentes cujo vencimento já passou
-    // (a marcação formal via Boleto.MarcarComoAtrasadoSeVencido roda por um job separado).
     public async Task<IReadOnlyList<Boleto>> ListarAtrasadosAsync(CancellationToken ct = default)
     {
         var hoje = DateOnly.FromDateTime(DateTime.UtcNow);

@@ -5,7 +5,7 @@ namespace Imobiliaria.Domain.Interfaces;
 
 public interface INotificacaoRepository
 {
-    /// <summary>Evita gerar a mesma notificação (mesmo tipo+referência+canal) duas vezes.</summary>
+    /// Evita gerar a mesma notificação (mesmo tipo+referência+canal) duas vezes.
     Task<bool> ExisteAsync(TipoNotificacao tipo, Guid referenciaId, CanalNotificacao canal, CancellationToken ct = default);
 
     Task<IReadOnlyList<Notificacao>> ListarPendentesAsync(CancellationToken ct = default);

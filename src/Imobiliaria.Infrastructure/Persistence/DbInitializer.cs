@@ -5,14 +5,6 @@ using Microsoft.Extensions.Logging;
 
 namespace Imobiliaria.Infrastructure.Persistence;
 
-/// <summary>
-/// Roda uma vez na subida da aplicação. Se não existir NENHUM usuário no banco,
-/// cria o admin inicial usando o perfil "Administrador" (já semeado pelo script SQL /
-/// migration). Assim dá pra logar pela primeira vez e criar os demais usuários pelo
-/// endpoint POST /api/usuarios normalmente.
-///
-/// IMPORTANTE: troque a senha padrão assim que logar pela primeira vez em produção.
-/// </summary>
 public static class DbInitializer
 {
     private const string EmailAdminPadrao = "admin@imobiliaria.local";

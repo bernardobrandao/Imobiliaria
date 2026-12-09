@@ -14,7 +14,7 @@ public class UsuariosController : ControllerBase
 
     public UsuariosController(IMediator mediator) => _mediator = mediator;
 
-    /// <summary>Cria um novo usuário do sistema. Apenas administradores podem chamar este endpoint.</summary>
+    /// Cria um novo usuário do sistema. Apenas administradores podem chamar este endpoint.
     [HttpPost]
     [ProducesResponseType(StatusCodes.Status201Created)]
     [ProducesResponseType(StatusCodes.Status403Forbidden)]
