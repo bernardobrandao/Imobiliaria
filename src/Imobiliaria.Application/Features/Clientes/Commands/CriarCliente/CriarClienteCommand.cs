@@ -11,7 +11,7 @@ public class CriarClienteCommand : IRequest<ClienteResponse>
     public string? Telefone { get; set; }
     public string? EstadoCivil { get; set; }
 
-    // Preferência de busca — captada já no primeiro contato via WhatsApp, segundo o levantamento
+    // Preferência de busca — captada já no primeiro contato via WhatsApp, segundo o levantamento de requisitos
     public string? FinalidadeBusca { get; set; }   // Comprar, Alugar, Ambos
     public decimal? FaixaPrecoMin { get; set; }
     public decimal? FaixaPrecoMax { get; set; }
